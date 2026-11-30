@@ -1,0 +1,12 @@
+{
+  "name": "unterwegs",
+  "version": "1.0.0",
+  "description": "A warm, private daily dashboard for people on a long road: plan for the tired version of you.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,153 @@
+{
+  "name": "",
+  "journey": { "from": "Today", "to": "your goal" },
+  "start": null,
+  "target": null,
+  "reviewAfterDays": 90,
+  "weekStartsOn": 1,
+
+  "types": {
+    "green": { "label": "Full send", "tag": "Green", "hint": "Energy 4–5. The full day.", "done": "Full day done. Done is done. Close the laptop." },
+    "yellow": { "label": "Steady", "tag": "Yellow", "hint": "Energy 3. One deep block plus the basics.", "done": "Steady day done. This is how roads get walked." },
+    "red": { "label": "Recovery", "tag": "Red", "hint": "Energy 1–2. The floor only. Done is a win.", "done": "Floor done. That's a win. Rest now, without guilt." }
+  },
+
+  "checks": [
+    { "key": "learn", "label": "Skill practice", "green": "45 min on the skill you're building", "yellow": "20 min", "red": "5 min, anything counts" },
+    { "key": "deep1", "label": "Deep block 1", "green": "2h · {b1}", "yellow": "90 min · {b1}", "red": null },
+    { "key": "deep2", "label": "Deep block 2", "green": "{b2}", "yellow": null, "red": null },
+    { "key": "one", "label": "The one thing", "green": "The task that moves your goal most", "yellow": "The task that moves your goal most", "red": null },
+    { "key": "move", "label": "Move", "green": "Today's workout + a walk", "yellow": "Any movement, 20 min", "red": "10-min walk outside" },
+    { "key": "food", "label": "Food", "green": "Eat to plan, no sugar after 19:00", "yellow": "Eat to plan", "red": "One real meal" },
+    { "key": "sleep", "label": "Sleep", "green": "Screens off 22:30, in bed by 23:00", "yellow": "In bed by 23:00", "red": "In bed on time" }
+  ],
+
+  "deepTarget": { "green": 6, "yellow": 3, "red": 0 },
+  "meals": [
+    { "key": "breakfast", "label": "Breakfast", "em": "🍳" },
+    { "key": "lunch", "label": "Lunch", "em": "🍲" },
+    { "key": "snack", "label": "Snack", "em": "🍎" },
+    { "key": "dinner", "label": "Dinner", "em": "🍽️" }
+  ],
+  "numbers": [
+    { "key": "focus", "label": "Deep work hours", "short": "h deep", "step": 0.5, "highlight": true },
+    { "key": "learn", "label": "Learning minutes", "short": "min learning", "step": 5 },
+    { "key": "pages", "label": "Pages read", "short": "pages", "step": 5 },
+    { "key": "water", "label": "Glasses of water", "short": "water", "step": 1 },
+    { "key": "weight", "label": "Weight (kg)", "step": 0.1, "avg": true, "lowerIsBetter": true }
+  ],
+  "workouts": [
+    { "key": "walk", "em": "🚶" }, { "key": "run", "em": "🏃" }, { "key": "gym", "em": "🏋️" }, { "key": "yoga", "em": "🧘" }, { "key": "home", "em": "💪" }
+  ],
+
+  "week": {
+    "1": { "name": "Monday", "b1": "your main goal", "b2": "Learning / skill practice", "body": "Strength", "fixed": "" },
+    "2": { "name": "Tuesday", "b1": "your main goal", "b2": "Side project", "body": "Easy run or walk", "fixed": "" },
+    "3": { "name": "Wednesday", "b1": "your main goal", "b2": "Learning / skill practice", "body": "Yoga or stretching", "fixed": "" },
+    "4": { "name": "Thursday", "b1": "your main goal", "b2": "Side project", "body": "Strength", "fixed": "" },
+    "5": { "name": "Friday", "b1": "your main goal", "b2": "Wrap up the week, inbox zero", "body": "Easy run or walk", "fixed": "" },
+    "6": { "name": "Saturday", "b1": "a project you love", "b2": "Life admin", "body": "Long walk in nature", "fixed": "" },
+    "0": { "name": "Sunday", "b1": "something you love", "b2": "Plan next week", "body": "Yoga or rest", "fixed": "Weekly review" }
+  },
+
+  "dayTemplate": [
+    { "time": "07:30", "title": "Wake", "sub": "no phone for 30 min, no news" },
+    { "time": "07:45", "title": "Move outside", "sub": "walk, run or yoga, morning light" },
+    { "time": "09:00", "title": "Deep block 1", "sub": "{b1}" },
+    { "time": "11:00", "title": "Skill practice", "sub": { "green": "45 min", "yellow": "20 min" } },
+    { "time": "11:45", "title": "The one thing", "sub": "the task that moves your goal most" },
+    { "time": "14:00", "title": "Deep block 2", "sub": "{b2}", "skip": ["yellow"] },
+    { "time": "17:00", "title": "Body", "sub": "{body}" },
+    { "time": "22:30", "title": "Screens off", "sub": "write down tomorrow's first task" },
+    { "time": "23:00", "title": "Sleep", "sub": "" }
+  ],
+  "floor": [
+    { "title": "10-min walk outside", "sub": "fresh air before anything" },
+    { "title": "5 minutes of your skill", "sub": "just open it" },
+    { "title": "One real meal", "sub": "not from a box" },
+    { "time": "23:00", "title": "In bed", "sub": "tomorrow is steady, not heroic" }
+  ],
+
+  "todoCats": ["Work", "Learn", "Health", "Money", "People", "Home", "Admin", "Fun"],
+  "weekTemplate": [
+    { "text": "Weekly review + plan next week", "day": 0, "cat": "Admin" },
+    { "text": "Prep healthy food for the week", "day": 0, "cat": "Health" },
+    { "text": "Long walk in nature", "day": 6, "cat": "Health" },
+    { "text": "Call someone you care about", "day": null, "cat": "People" },
+    { "text": "One learning session just for fun", "day": null, "cat": "Learn" }
+  ],
+  "weekSeeds": {},
+
+  "stations": [
+    { "at": 0, "label": "Start", "sub": "Day one", "major": true },
+    { "at": 0.08, "label": "Habit", "sub": "30 days in" },
+    { "at": 0.25, "label": "Review", "sub": "First quarter", "major": true },
+    { "at": 0.5, "label": "Halfway", "sub": "Keep going" },
+    { "at": 0.75, "label": "Momentum", "sub": "The home stretch", "major": true },
+    { "at": 1, "label": "Arrived", "sub": "Goal" }
+  ],
+  "phases": [
+    { "name": "Foundation", "fromAt": 0, "toAt": 0.25, "text": "Sleep, movement and one daily skill rep. Prove the habit, master nothing yet." },
+    { "name": "Build", "fromAt": 0.25, "toAt": 0.5, "text": "Go deeper on the one skill that matters. Ship something small." },
+    { "name": "Deepen", "fromAt": 0.5, "toAt": 0.75, "text": "Harder reps, real feedback, public work." },
+    { "name": "Arrive", "fromAt": 0.75, "toAt": 1, "text": "Use what you built. Take the leap." }
+  ],
+  "months": {},
+  "monthTemplate": [
+    "Monthly review: what worked, what didn't",
+    "Choose one focus for this month",
+    "Try one new healthy habit",
+    "Do something kind for someone"
+  ],
+  "targets": [
+    { "key": "done", "label": "Days fully done", "goal": 200, "unit": "days" },
+    { "key": "focus", "label": "Deep work", "goal": 1000, "unit": "hours" },
+    { "key": "learn", "label": "Learning", "goal": 6000, "unit": "min", "asHours": true },
+    { "key": "workouts", "label": "Workouts", "goal": 150, "unit": "workouts" }
+  ],
+
+  "support": {
+    "manyRed": "That's a signal, not laziness. Book a check-up with a doctor and talk to someone you trust or a professional.",
+    "twoRed": "Change one thing today: go outside, call someone, or sleep earlier."
+  },
+  "mantras": [
+    "The floor counts. A red day done right is a win.",
+    "Never miss twice.",
+    "Done is done. Stop when the list is finished.",
+    "Small wins compound.",
+    "The master loves the plateau. Keep practising.",
+    "Change the environment, not your character.",
+    "Depth per hour, not hours. Phone in the other room.",
+    "Every rep is a vote for the person you're becoming.",
+    "You are not behind. You are on today.",
+    "Tired is information, not a verdict.",
+    "One more station closer."
+  ],
+  "rules": [
+    { "title": "When it falls apart", "items": [
+      "Today is a red day: do the floor. That's it.",
+      "Tomorrow is yellow, not a heroic green.",
+      "Never two red days in a row without changing something: go outside, call someone, sleep earlier.",
+      "Many red days in a row is a signal. See a doctor, talk to someone you trust or a professional.",
+      "Tell one person how it's going."
+    ] },
+    { "title": "Food on tired days", "items": [
+      "Cook once a week, eat from it all week.",
+      "Keep lazy-healthy food at home: yogurt, eggs, fruit, nuts.",
+      "Have a short list of better takeaway options.",
+      "After fast food: water, a 10-min walk, next meal back on plan. No guilt.",
+      "No sugar after 19:00."
+    ] },
+    { "title": "Priority when time is short", "items": [
+      "1 · Sleep and health",
+      "2 · What pays the bills",
+      "3 · Your main goal",
+      "4 · Everything else can wait"
+    ] },
+    { "title": "Protect your attention", "items": [
+      "No news or social media before noon.",
+      "Phone in another room during deep blocks.",
+      "Decide tomorrow's first task tonight."
+    ] }
+  ]
+}
