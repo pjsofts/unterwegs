@@ -191,6 +191,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 80px; }
 textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); padding: 12px 14px; transition: border-color .2s; }
 textarea:focus { border-color: var(--line-2); outline: none; }
 textarea::placeholder { color: var(--faint); }
+.journal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 22px; }
+.coach { background: linear-gradient(170deg, var(--gold-soft), var(--surface) 55%); }
+.coach .sec { margin-top: 18px; } .coach .sec:first-of-type { margin-top: 0; }
+.coach .kicker { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--gold-2); margin-bottom: 6px; }
+.coach p { margin: 0 0 10px; line-height: 1.6; } .coach ul { margin: 0; padding-left: 20px; line-height: 1.6; } .coach li { margin-bottom: 6px; }
+@media (max-width: 900px) { .journal { grid-template-columns: 1fr; } }
 .diary textarea { min-height: 340px; resize: none; overflow: hidden; font: 17px/32px var(--display); padding: 6px 18px 18px; border-radius: 16px;
   background: var(--bg) repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px) 0 6px / 100% 32px local; }
 
@@ -528,11 +534,6 @@ body[data-mode=local] #logout { display: none; }
             <div class="wo" id="workouts"></div>
           </section>
 
-          <section class="card diary">
-            <div class="card-h"><h2>Diary</h2><span class="aside" id="noteCount"></span></div>
-            <textarea id="note" aria-label="Diary" placeholder="What happened today? What helped? What got in the way? How did you feel?"></textarea>
-          </section>
-
           <section class="card hidden" id="reviewCard">
             <div class="card-h"><h2>Weekly review</h2><span class="aside">30 minutes, same questions every week</span></div>
             <div class="field"><label for="rv-good">What went well this week?</label><textarea id="rv-good"></textarea></div>
@@ -563,6 +564,14 @@ body[data-mode=local] #logout { display: none; }
             <div class="legend"><span><i class="sw" style="background:var(--green)"></i>full send</span><span><i class="sw" style="background:var(--yellow)"></i>steady</span><span><i class="sw" style="background:var(--red)"></i>recovery</span><span><i class="sw" style="background:var(--fg);opacity:.4"></i>faded = unfinished</span></div>
           </section>
         </aside>
+      </div>
+
+      <div class="journal">
+        <section class="card diary">
+          <div class="card-h"><h2>Diary</h2><span class="aside" id="noteCount"></span></div>
+          <textarea id="note" aria-label="Diary" placeholder="What happened today? What helped? What got in the way? How did you feel?"></textarea>
+        </section>
+        <section class="card coach" id="coach"></section>
       </div>
     </section>
 
@@ -925,7 +934,7 @@ function renderToday() {
   $("#nums").innerHTML = PLAN.numbers.map((n) => `<div class="num"><label for="n-${n.key}">${n.label}</label><div class="stepper"><button data-step="-${n.step}" data-k="${n.key}" aria-label="decrease ${n.label}">−</button><input id="n-${n.key}" data-k="${n.key}" type="number" inputmode="decimal" step="${n.step}" min="0" value="${e.nums?.[n.key] ?? ""}" placeholder="0"><button data-step="${n.step}" data-k="${n.key}" aria-label="increase ${n.label}">+</button></div></div>`).join("");
   $("#workouts").innerHTML = PLAN.workouts.map(({ key: k, em }) => `<button data-w="${k}" class="${(e.workouts || []).includes(k) ? "on" : ""}"><span>${em}</span>${k}</button>`).join("");
   if (document.activeElement !== $("#note")) $("#note").value = e.note || "";
-  growNote();
+  growNote(); renderCoach(e);
 
   const isFri = d.getDay() === reviewDow();
   $("#reviewCard").classList.toggle("hidden", !isFri);
@@ -1216,6 +1225,16 @@ document.addEventListener("click", (ev) => {
   save(cur); render();
   if (before < 1 && completion(e) === 1) confetti();
 });
+function renderCoach(e) {
+  const c = e?.coach, paras = (t) => esc(t).split(/\n{2,}/).map((x) => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
+  const list = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const has = c && (c.response || c.lessons?.length || c.next?.length);
+  $("#coach").innerHTML = `<div class="card-h"><h2>Coach</h2><span class="aside">${has && c.at ? fmt(c.at.slice(0, 10), { day: "numeric", month: "short" }) : ""}</span></div>` + (has
+    ? (c.response ? `<div class="sec"><div class="kicker">Response</div>${paras(c.response)}</div>` : "") +
+      (c.lessons?.length ? `<div class="sec"><div class="kicker">Lessons</div>${list(c.lessons)}</div>` : "") +
+      (c.next?.length ? `<div class="sec"><div class="kicker">Next</div>${list(c.next)}</div>` : "")
+    : `<div class="empty"><span class="serif">No coach notes yet.</span>Write the diary first. Your coach's response, the lessons and what to do next show up here.</div>`);
+}
 function growNote() {
   const t = $("#note"); t.style.height = "auto"; t.style.height = Math.max(340, t.scrollHeight + 2) + "px";
   const w = (t.value.match(/\S+/g) || []).length; $("#noteCount").textContent = w ? `${w} word${w === 1 ? "" : "s"}` : "";

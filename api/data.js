@@ -20,7 +20,9 @@ export default async function handler(req, res) {
       const { date, entry, month, milestones } = req.body || {};
       if (date && DATE_RE.test(date) && entry && typeof entry === "object") {
         const m = date.slice(0, 7);
-        await updateMonth(m, (d) => { d.days[date] = { ...entry, updatedAt: new Date().toISOString() }; }, `log ${date}`);
+        // `coach` is written outside the app (by the coach), never by the client: keep the stored one.
+        const { coach: _ignored, ...rest } = entry;
+        await updateMonth(m, (d) => { const coach = d.days[date]?.coach; d.days[date] = { ...rest, ...(coach ? { coach } : {}), updatedAt: new Date().toISOString() }; }, `log ${date}`);
         return res.status(200).json({ ok: true });
       }
       const { week, todos } = req.body || {};
