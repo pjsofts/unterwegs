@@ -191,6 +191,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 80px; }
 textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); padding: 12px 14px; transition: border-color .2s; }
 textarea:focus { border-color: var(--line-2); outline: none; }
 textarea::placeholder { color: var(--faint); }
+.diary textarea { min-height: 340px; resize: none; overflow: hidden; font: 17px/32px var(--display); padding: 6px 18px 18px; border-radius: 16px;
+  background: var(--bg) repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px) 0 6px / 100% 32px local; }
 
 /* timeline */
 .tl { position: relative; display: flex; flex-direction: column; }
@@ -524,10 +526,11 @@ body[data-mode=local] #logout { display: none; }
             <div class="card-h"><h2>The numbers</h2><span class="aside">What gets measured gets moved</span></div>
             <div class="nums" id="nums"></div>
             <div class="wo" id="workouts"></div>
-            <div class="field">
-              <label for="note">Today's note</label>
-              <textarea id="note" placeholder="What happened? What helped? What got in the way?"></textarea>
-            </div>
+          </section>
+
+          <section class="card diary">
+            <div class="card-h"><h2>Diary</h2><span class="aside" id="noteCount"></span></div>
+            <textarea id="note" aria-label="Diary" placeholder="What happened today? What helped? What got in the way? How did you feel?"></textarea>
           </section>
 
           <section class="card hidden" id="reviewCard">
@@ -922,6 +925,7 @@ function renderToday() {
   $("#nums").innerHTML = PLAN.numbers.map((n) => `<div class="num"><label for="n-${n.key}">${n.label}</label><div class="stepper"><button data-step="-${n.step}" data-k="${n.key}" aria-label="decrease ${n.label}">−</button><input id="n-${n.key}" data-k="${n.key}" type="number" inputmode="decimal" step="${n.step}" min="0" value="${e.nums?.[n.key] ?? ""}" placeholder="0"><button data-step="${n.step}" data-k="${n.key}" aria-label="increase ${n.label}">+</button></div></div>`).join("");
   $("#workouts").innerHTML = PLAN.workouts.map(({ key: k, em }) => `<button data-w="${k}" class="${(e.workouts || []).includes(k) ? "on" : ""}"><span>${em}</span>${k}</button>`).join("");
   if (document.activeElement !== $("#note")) $("#note").value = e.note || "";
+  growNote();
 
   const isFri = d.getDay() === reviewDow();
   $("#reviewCard").classList.toggle("hidden", !isFri);
@@ -1212,12 +1216,16 @@ document.addEventListener("click", (ev) => {
   save(cur); render();
   if (before < 1 && completion(e) === 1) confetti();
 });
+function growNote() {
+  const t = $("#note"); t.style.height = "auto"; t.style.height = Math.max(340, t.scrollHeight + 2) + "px";
+  const w = (t.value.match(/\S+/g) || []).length; $("#noteCount").textContent = w ? `${w} word${w === 1 ? "" : "s"}` : "";
+}
 function lastNum(k) { for (let i = 1; i < 60; i++) { const w = entryOf(addDays(cur, -i))?.nums?.[k]; if (w) return Number(w); } return 0; }
 document.addEventListener("input", (ev) => {
   const el = ev.target; if (!PLAN || view !== "today") return;
   const e = ensure(cur);
   if (el.matches(".stepper input")) { e.nums[el.dataset.k] = el.value === "" ? null : Number(el.value); save(cur); }
-  else if (el.id === "note") { e.note = el.value; save(cur); }
+  else if (el.id === "note") { e.note = el.value; growNote(); save(cur); }
   else if (el.id?.startsWith("rv-")) { e.review = { ...(e.review || {}), [el.id.slice(3)]: el.value }; save(cur); }
 });
 document.addEventListener("change", async (ev) => {
