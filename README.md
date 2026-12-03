@@ -33,6 +33,7 @@ A recovery day done properly **counts as a win and keeps your streak alive**. Tw
   - **Mission checklist:** changes with the day type, with a progress ring and confetti when it's done.
   - **Deep work:** tap one-hour blocks to fill them, toward a daily target set per day type.
   - **Meals:** tap once for on plan, twice for off plan. No judgement, just data.
+  - **Not today:** a daily checklist of habits you're avoiding. It doesn't affect your streak.
   - **Numbers you care about:** pages read, learning minutes, weight, anything you define.
   - **Workouts and a daily note.**
   - **Day timeline:** shows where you should be right now.
@@ -116,6 +117,7 @@ Everything personal lives in one plan object. In local mode you edit it under **
 | `floor` | Timeline for red days: the minimum routine |
 | `deepTarget` | Deep-work hours per type, e.g. `{ "green": 6, "yellow": 3, "red": 0 }`. Leave it out to hide the deep-work blocks. |
 | `meals` | `[{ key, label, em }]`. Leave it empty to hide meals. |
+| `avoid` | Habits to avoid, ticked off each day you stay clear of them: `[{ key, label }]`. Leave it out to hide the card. |
 | `numbers` | Things you count: `{ key, label, short, step, avg?, lowerIsBetter?, highlight? }`. `avg` averages instead of summing (good for weight). `focus` is the deep-work number. |
 | `workouts` | `[{ key, em }]` chips |
 | `todoCats` | Tag names for weekly to-dos (colours are assigned automatically) |

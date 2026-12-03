@@ -528,6 +528,11 @@ body[data-mode=local] #logout { display: none; }
             <div class="meals" id="meals"></div></div>
           </section>
 
+          <section class="card hidden" id="avoidCard">
+            <div class="card-h"><h2>Not today</h2><span class="aside" id="avoidA"></span></div>
+            <div class="checks" id="avoid"></div>
+          </section>
+
           <section class="card">
             <div class="card-h"><h2>The numbers</h2><span class="aside">What gets measured gets moved</span></div>
             <div class="nums" id="nums"></div>
@@ -769,7 +774,7 @@ function setPlan(raw) {
   P.stations = (P.stations || []).map((s) => ({ ...s, date: s.date || at(s.at ?? 0) }));
   P.phases = (P.phases || []).map((p) => ({ ...p, from: p.from || at(p.fromAt ?? 0), to: p.to || addDays(at(p.toAt ?? 1), p.toAt === 1 || p.toAt == null ? 0 : -1) }));
   P.journey ||= { from: "Start", to: "Goal" };
-  P.numbers ||= []; P.workouts ||= []; P.meals ||= []; P.months ||= {}; P.weekTemplate ||= []; P.weekSeeds ||= {};
+  P.numbers ||= []; P.workouts ||= []; P.meals ||= []; P.avoid ||= []; P.months ||= {}; P.weekTemplate ||= []; P.weekSeeds ||= {};
   P.todoCats ||= []; P.rules ||= []; P.mantras ||= ["One step at a time."]; P.targets ||= []; P.support ||= {};
   P.weekStartsOn ??= 1;
   P.dayTemplate ||= []; P.floor ||= [];
@@ -929,6 +934,11 @@ function renderToday() {
   const ok = PLAN.meals.filter((m) => e.meals[m.key] === "ok").length, off = PLAN.meals.filter((m) => e.meals[m.key] === "off").length;
   $("#meals").innerHTML = PLAN.meals.map((m) => { const v = e.meals[m.key]; return `<button class="meal ${v || ""}" data-meal="${m.key}" aria-label="${m.label}: ${v === "ok" ? "on plan" : v === "off" ? "off plan" : "not logged"}"><span class="em">${m.em}</span>${m.label}<span class="s2">${v === "ok" ? "on plan" : v === "off" ? "off plan" : "tap"}</span></button>`; }).join("");
   $("#mealLab").textContent = `${ok} / ${PLAN.meals.length} on plan${off ? ` · ${off} off` : ""}`;
+
+  // habits to avoid: a tick means you stayed clear of it. Separate from the mission, so it never affects the streak.
+  $("#avoidCard").classList.toggle("hidden", !PLAN.avoid.length);
+  $("#avoidA").textContent = `${PLAN.avoid.filter((a) => e.avoid?.[a.key]).length} of ${PLAN.avoid.length} avoided`;
+  $("#avoid").innerHTML = PLAN.avoid.map((a) => { const on = !!e.avoid?.[a.key]; return `<button class="check ${on ? "on" : ""}" data-avoid="${esc(a.key)}" aria-pressed="${on}"><span class="box">${CHECK}</span><span class="l">${esc(a.label)}</span></button>`; }).join("");
 
   // numbers
   $("#nums").innerHTML = PLAN.numbers.map((n) => `<div class="num"><label for="n-${n.key}">${n.label}</label><div class="stepper"><button data-step="-${n.step}" data-k="${n.key}" aria-label="decrease ${n.label}">−</button><input id="n-${n.key}" data-k="${n.key}" type="number" inputmode="decimal" step="${n.step}" min="0" value="${e.nums?.[n.key] ?? ""}" placeholder="0"><button data-step="${n.step}" data-k="${n.key}" aria-label="increase ${n.label}">+</button></div></div>`).join("");
@@ -1213,6 +1223,7 @@ document.addEventListener("click", (ev) => {
   const before = completion(e);
   if (t.classList.contains("type")) { e.type = e.type === t.dataset.v ? null : t.dataset.v; }
   else if (t.closest("[data-scale]")) { const k = t.closest("[data-scale]").dataset.scale, n = +t.dataset.n; e[k] = e[k] === n ? null : n; }
+  else if (t.dataset.avoid) { const k = t.dataset.avoid; e.avoid = { ...e.avoid, [k]: !e.avoid?.[k] }; }
   else if (t.classList.contains("check")) { e.checks[t.dataset.k] = !e.checks[t.dataset.k]; }
   else if (t.dataset.step) {
     const k = t.dataset.k; let v = Number(e.nums[k]) || (numDef(k)?.avg ? lastNum(k) : 0);
